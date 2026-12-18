@@ -1,0 +1,20 @@
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependências e temporários
+node_modules/
+*.tmp
+*.log
+
+# Backups, especificações internas e versões antigas descartadas
+backup/
+index_*.html
+especifica_o_*.md
