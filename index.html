@@ -633,6 +633,45 @@
     color: var(--link-color);
   }
 
+  /* Contextual Gate Checklist Toolbar Button */
+  .gate-checklist-toolbar-btn {
+    appearance: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    background: var(--chk-gate-bg, var(--goias-green-light));
+    color: var(--chk-gate-fg, var(--link-color));
+    border: 1px solid var(--chk-gate-bd, var(--goias-green));
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .gate-checklist-toolbar-btn.visible {
+    display: inline-flex;
+  }
+
+  .gate-checklist-toolbar-btn:hover {
+    filter: brightness(0.96);
+    box-shadow: var(--shadow-md);
+  }
+
+  [data-theme="dark"] .gate-checklist-toolbar-btn:hover {
+    filter: brightness(1.14);
+  }
+
+  .gate-checklist-toolbar-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
   .theme-icon {
     width: 15px;
     height: 15px;
@@ -701,6 +740,27 @@
   }
   [data-theme="dark"] .svg-gate-header:hover .gate-hdr-bg {
     filter: brightness(1.12);
+  }
+
+  .svg-gate-checklist-btn {
+    cursor: pointer;
+    transition: filter 0.16s ease;
+  }
+
+  .svg-gate-checklist-btn .svg-chk-pill-bg {
+    fill: var(--svg-ceps-pill-bg);
+    transition: fill 0.16s ease, stroke-width 0.16s ease, filter 0.16s ease;
+  }
+
+  .svg-gate-checklist-btn:hover .svg-chk-pill-bg {
+    fill: var(--surface-subtle);
+    stroke-width: 1.8px;
+    filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.18));
+  }
+
+  [data-theme="dark"] .svg-gate-checklist-btn:hover .svg-chk-pill-bg {
+    fill: var(--surface-elevated);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.48));
   }
 
   .dimmed {
@@ -1058,6 +1118,279 @@
   .chip-gate-G4 { background: var(--gate-g4-hdr); color: var(--gate-g4-accent); border: 1px solid var(--gate-g4-border); }
   .chip-gate-G5 { background: var(--gate-g5-hdr); color: var(--gate-g5-accent); border: 1px solid var(--gate-g5-border); }
   .chip-gate-G6 { background: var(--gate-g6-hdr); color: var(--gate-g6-accent); border: 1px solid var(--gate-g6-border); }
+  .chip-ceps { background: var(--surface-elevated); color: var(--text-secondary); border: 1px solid var(--border-subtle); }
+
+  .drawer-back-bar {
+    margin-bottom: 9px;
+    display: none;
+  }
+
+  .drawer-back-bar.visible {
+    display: flex;
+  }
+
+  .drawer-back-btn {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+    color: var(--link-color);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+
+  .drawer-back-btn:hover {
+    background: var(--goias-green-light);
+    border-color: var(--goias-green);
+    color: var(--link-hover);
+  }
+
+  /* ===== Gate Checklists Drawer Cards ===== */
+  .chk-objective-card {
+    padding: 14px 16px;
+    background: var(--surface-muted);
+    border: 1px solid var(--field-card-bd);
+    border-left: 3.5px solid var(--drawer-accent, var(--goias-green));
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .chk-objective-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .chk-objective-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: var(--text-secondary);
+  }
+
+  .chk-summary-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .chk-objective-text {
+    font-size: 13.2px;
+    line-height: 1.62;
+    color: var(--text-body);
+  }
+
+  .chk-objective-text em {
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .chk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .chk-item {
+    padding: 14px 16px;
+    background: var(--field-card-bg);
+    border: 1px solid var(--field-card-bd);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    transition: border-color 0.16s ease, background-color 0.2s ease;
+  }
+
+  .chk-item:hover {
+    border-color: var(--border-subtle);
+  }
+
+  .chk-item-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .chk-num-badge {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--goias-green-light);
+    color: var(--link-color);
+    border: 1px solid var(--pill-green-bd);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .chk-item-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.3px;
+    line-height: 1.6;
+    color: var(--text-body);
+    word-break: break-word;
+  }
+
+  .chk-item-text strong {
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .chk-item-text em {
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .chk-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .chk-meta-group {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .chk-meta-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+    color: var(--text-muted);
+  }
+
+  .chk-origin-btn {
+    appearance: none;
+    border: 1px solid var(--pill-blue-bd);
+    background: var(--pill-blue-bg);
+    color: var(--pill-blue-fg);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    transition: transform 0.12s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  .chk-origin-btn:hover {
+    filter: brightness(0.95);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  [data-theme="dark"] .chk-origin-btn:hover {
+    filter: brightness(1.16);
+  }
+
+  .chk-owner-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+  }
+
+  .chk-rule-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .chk-rule-badge.rule-required {
+    background: var(--pill-green-bg);
+    color: var(--pill-green-fg);
+    border: 1px solid var(--pill-green-bd);
+  }
+
+  .chk-rule-badge.rule-gatekeeper {
+    background: var(--pill-red-bg);
+    color: var(--pill-red-fg);
+    border: 1.5px solid var(--pill-red-bd);
+  }
+
+  .chk-rule-badge.rule-conditional {
+    background: var(--pill-amber-bg);
+    color: var(--pill-amber-fg);
+    border: 1px solid var(--pill-amber-bd);
+  }
+
+  .chk-rule-badge.rule-periodic {
+    background: var(--pill-teal-bg);
+    color: var(--pill-teal-fg);
+    border: 1px solid var(--pill-teal-bd);
+  }
+
+  .chk-rule-badge.rule-closing {
+    background: var(--pill-red-bg);
+    color: var(--pill-red-fg);
+    border: 1px solid var(--pill-red-bd);
+  }
+
+  .chk-closing-card {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--surface-muted);
+    border: 1.5px dashed var(--pill-red-bd);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .chk-closing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .chk-closing-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: var(--pill-red-fg);
+  }
+
+  .chk-closing-card .chk-num-badge {
+    background: var(--pill-red-bg);
+    color: var(--pill-red-fg);
+    border-color: var(--pill-red-bd);
+  }
 
   .drawer-title {
     font-size: 16.5px;
@@ -1670,6 +2003,15 @@
       grid-template-columns: 1fr;
       gap: 4px;
     }
+
+    .chk-rule-badge {
+      margin-left: 0;
+    }
+
+    .chk-origin-btn {
+      padding: 4px 9px;
+      min-height: 28px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1717,6 +2059,13 @@
     .theme-label {
       display: none;
     }
+
+    .gate-checklist-toolbar-btn {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      order: -1;
+      width: 100%;
+    }
   }
 </style>
 </head>
@@ -1755,6 +2104,13 @@
     </div>
 
     <div class="controls-group">
+      <button class="gate-checklist-toolbar-btn" id="btn-gate-checklist" type="button" title="Abrir Checklist do Portão filtrado" aria-label="Abrir Checklist do Portão">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4"/>
+          <path d="M8.5 12.5l2.3 2.3 4.8-5.1"/>
+        </svg>
+        <span id="btn-gate-checklist-label">Checklist</span>
+      </button>
       <div class="zoom-controls">
         <button class="ctrl-btn" id="btn-zoom-out" title="Reduzir Zoom (-)" aria-label="Reduzir Zoom">−</button>
         <span class="zoom-readout" id="zoom-readout">100%</span>
@@ -1788,9 +2144,9 @@
 
     <!-- Subtle UX Hint -->
     <div class="canvas-hint">
-      <span><strong>Clique</strong> em atividades ou macroprocessos para abrir a ficha SIPOC</span>
+      <span><strong>Clique</strong> em atividades para abrir a ficha SIPOC</span>
       <span class="hint-sep"></span>
-      <span><strong>Portões</strong> filtram e centralizam o fluxo</span>
+      <span><strong>Portões</strong> filtram o fluxo · <strong>☑ Checklist</strong> nos cabeçalhos abre os critérios</span>
       <span class="hint-sep"></span>
       <span><strong>Arraste</strong> para mover · <strong>Scroll / Pinça</strong> para zoom</span>
     </div>
@@ -1911,6 +2267,9 @@
     <div class="drawer-drag-handle" aria-hidden="true"><span></span></div>
     <div class="drawer-top">
       <div style="min-width:0;flex:1;">
+        <div class="drawer-back-bar" id="drawer-back-bar">
+          <button class="drawer-back-btn" id="btn-drawer-back" type="button">← Voltar ao Checklist</button>
+        </div>
         <div class="drawer-badges" id="drawer-badges"></div>
         <h3 class="drawer-title" id="drawer-title">Título</h3>
       </div>
@@ -2025,11 +2384,11 @@
     "kind": "common",
     "fields": {
       "Atividade (Descrição)": "Formalizar a solicitação de novo produto digital, evolução relevante ou digitalização de serviço por meio de canal único e padronizado no SEI, reunindo as informações mínimas necessárias para qualificação e tomada de decisão pela STI/SSI.",
-      "Entrada (Insumo)": "• Necessidade pública ou dor de negócio identificada no órgão/entidade (N1);• Retorno para reformatação na origem após 2ª reprovação do desenho no G2 (GW2); ou• Decisão de evolução/melhoria oriunda da operação no G5 (GW5).",
+      "Entrada (Insumo)": "• Necessidade pública ou dor de negócio identificada no órgão/entidade (N1);• Retorno para reformatação na origem após reprovação por desalinhamento no G2 (GW2); ou• Decisão de evolução/melhoria oriunda da operação no G5 (GW5).",
       "Saída (Produto)": "Processo SEI formalizado contendo o Modelo Único de Ofício de Demanda Digital (e eventuais estudos prévios anexados, como mapeamentos AS IS / TO DO da Jornada de Transformação), tramitado à STI.",
       "Tarefas da Atividade": "1. Acessar o SEI e abrir processo direcionado à Subsecretaria de Tecnologia da Informação — STI/SECTI (Unidade SEI nº 18268).2. Preencher o Modelo Único de Ofício contendo o mínimo indispensável (sem exigir especificação técnica): descrição resumida da necessidade, problema a resolver, público-alvo, benefício/valor público esperado, existência de imposição legal ou prazo crítico e indicação de um ponto focal de negócio.3. Anexar insumos já existentes (se houver), como apresentações de transformação de serviço (AS IS / TO DO), referências de outros processos SEI ou o Formulário de Dados Básicos da STI.4. Assinar eletronicamente (titular da unidade/órgão demandante ou chefia imediata, no caso de demanda interna da STI) e tramitar o processo.",
       "Onde (Sistema/Local)": "SEI — Sistema Eletrônico de Informações (sei.go.gov.br), Unidade de destino STI nº 18268.",
-      "Observações": "• Princípio antiburocracia: o Modelo Único de Ofício substitui pedidos informais e dispersos (WhatsApp/e-mail solto) sem exigir que o órgão entregue requisitos técnicos ou solução pronta — o objetivo é formalizar a dor e dar peso institucional à solicitação.• Demandas internas da STI/SSI seguem a mesma formalização via SEI (assinada por Gerente ou Superintendente) ou registro em Ata de Staff, mantendo compatibilidade com o fluxo do PMO.• Prazo Estimado / SLA: sob responsabilidade do demandante (em caso de retorno por 2ª reprovação no G2, sugere-se prazo de até 10 dias úteis para reenvio reformatado antes do arquivamento automático [A validar]).",
+      "Observações": "• Princípio antiburocracia: o Modelo Único de Ofício substitui pedidos informais e dispersos (WhatsApp/e-mail solto) sem exigir que o órgão entregue requisitos técnicos ou solução pronta — o objetivo é formalizar a dor e dar peso institucional à solicitação.• Demandas internas da STI/SSI seguem a mesma formalização via SEI (assinada por Gerente ou Superintendente) ou registro em Ata de Staff, mantendo compatibilidade com o fluxo do PMO.• Prazo Estimado / SLA: sob responsabilidade do demandante (em caso de retorno ao G1 por reprovação no G2, sugere-se prazo de até 10 dias úteis para reenvio reformatado antes do arquivamento automático [A validar]).",
       "Stakeholders": "Alta Gestão do Órgão Demandante, TI Setorial (USTI), Assessoria Administrativa/Subsecretário da STI, Superintendência de Sistemas e Inovação (SSI), GEMOPS e PMO.",
       "Responsáveis": "Área Demandante (Órgão/Secretaria solicitante ou Unidade Interna da STI)."
     }
@@ -2075,11 +2434,11 @@
     "kind": "macro",
     "fields": {
       "Subprocesso": "[+] Conduzir Descoberta e Concepção (engloba os subprocessos publicados: 2. Realizar Descoberta do Problema, 3. Idear Soluções de Produto de Software e 4. Conceber Solução de Produto de Software)",
-      "Entrada (Insumo)": "• Demanda estruturante priorizada e direcionada ao G2 no Portão G1 (GW1), acompanhada do Processo SEI e da Ficha de Qualificação (FQ) elaborada em T2;• Solicitação de ajustes oriunda da 1ª reprovação no GW2; ou• Iniciativa evolutiva estruturante originada da Operação (G5 / GW5).",
+      "Entrada (Insumo)": "• Demanda estruturante priorizada e direcionada ao G2 no Portão G1 (GW1), acompanhada do Processo SEI e da Ficha de Qualificação (FQ) elaborada em T2;• Solicitação de ajustes no desenho oriunda do GW2; ou• Iniciativa evolutiva estruturante originada da Operação (G5 / GW5).",
       "Saída (Produto)": "• Desenho de Solução de Alto Nível ou Proposta de Solução detalhada (calibrados conforme porte e complexidade do projeto), contemplando o fatiamento do MVP/incrementos; e• Quadro de métricas-base de valor, adoção e satisfação do usuário (CX) — prontos para validação negocial em T6 e posterior handoff à esteira executora.",
       "Descrição": "Macroprocesso estruturante conduzido pela equipe de Soluções/Concepção da GEMOPS em colaboração com a Área Demandante. Aprofunda o entendimento da dor real dos usuários, investiga alternativas de solução, define o fatiamento incremental (MVP) e estabelece previamente os indicadores mínimos de adoção e resultado antes de comprometer a capacidade de desenvolvimento das esteiras. Os artefatos intermediários produzidos ao longo das três etapas permanecem organizados no OneDrive/repositório oficial da GEMOPS, evitando retrabalho documental.",
       "Responsáveis": "GEMOPS — Coordenação de Soluções (Analistas de Requisitos/Produtos, UX Design e GP/Facilitador), com participação obrigatória de representantes e usuários-chave da Área Demandante (IN SECTI Art. 25, II).",
-      "Observações": "• Recorte ajustado (v2): a etapa de Qualificação (processo 1 da esteira de concepção) não integra T5, pois foi antecipada para T2 no Portão G1.• Proporcionalidade na entrega (IN SECTI Art. 6º): projetos menos complexos saem com um Desenho de Solução de Alto Nível enxuto; produtos estruturantes ou críticos geram uma Proposta de Solução mais detalhada, podendo incluir consulta técnica pontual à esteira previamente indicada no G1 (GESIS, GEGD ou GEINOVA) para validar viabilidade.• Métricas obrigatórias no pacote (IN SECTI Art. 14, IV): mesmo em entregas enxutas, o desenho deve trazer ao menos 1 indicador de adoção/utilização e 1 indicador de resultado/benefício (além das 5 métricas padrão de G5).• Prazo Estimado / SLA [A validar com o grupo]: variável conforme porte — referência inicial para simulação de 10 a 15 dias úteis (iniciativas médias) ou 20 a 30 dias úteis (novos produtos estruturantes); em caso de 1ª revisão do GW2, 3 a 5 dias úteis.• Links dos subprocessos publicados (Camunda Hub — para vincular em T5 no HTML):– 2. Realizar Descoberta do Problema: [https://hub.camunda.io/share/105412d4-a9a9-480e-b9ea-5a060f2628c9](https://hub.camunda.io/share/105412d4-a9a9-480e-b9ea-5a060f2628c9)– 3. Idear Soluções de Produto Software: [https://hub.camunda.io/share/1063cd6b-f35a-45e5-9cb9-c878c34de625](https://hub.camunda.io/share/1063cd6b-f35a-45e5-9cb9-c878c34de625)– 4. Conceber Solução de Produto de Software: [https://hub.camunda.io/share/d9582dc4-572f-446b-9333-3c3ae57d0376](https://hub.camunda.io/share/d9582dc4-572f-446b-9333-3c3ae57d0376)"
+      "Observações": "• Recorte ajustado (v2): a etapa de Qualificação (processo 1 da esteira de concepção) não integra T5, pois foi antecipada para T2 no Portão G1.• Proporcionalidade na entrega (IN SECTI Art. 6º): projetos menos complexos saem com um Desenho de Solução de Alto Nível enxuto; produtos estruturantes ou críticos geram uma Proposta de Solução mais detalhada, podendo incluir consulta técnica pontual à esteira previamente indicada no G1 (GESIS, GEGD ou GEINOVA) para validar viabilidade.• Métricas obrigatórias no pacote (IN SECTI Art. 14, IV): mesmo em entregas enxutas, o desenho deve trazer ao menos 1 indicador de adoção/utilização e 1 indicador de resultado/benefício (além das 5 métricas padrão de G5).• Prazo Estimado / SLA [A validar com o grupo]: variável conforme porte — referência inicial para simulação de 10 a 15 dias úteis (iniciativas médias) ou 20 a 30 dias úteis (novos produtos estruturantes); em caso de rodada de revisão do GW2, 3 a 5 dias úteis.• Links dos subprocessos publicados (Camunda Hub — para vincular em T5 no HTML):– 2. Realizar Descoberta do Problema: [https://hub.camunda.io/share/105412d4-a9a9-480e-b9ea-5a060f2628c9](https://hub.camunda.io/share/105412d4-a9a9-480e-b9ea-5a060f2628c9)– 3. Idear Soluções de Produto Software: [https://hub.camunda.io/share/1063cd6b-f35a-45e5-9cb9-c878c34de625](https://hub.camunda.io/share/1063cd6b-f35a-45e5-9cb9-c878c34de625)– 4. Conceber Solução de Produto de Software: [https://hub.camunda.io/share/d9582dc4-572f-446b-9333-3c3ae57d0376](https://hub.camunda.io/share/d9582dc4-572f-446b-9333-3c3ae57d0376)"
     }
   },
   "T6": {
@@ -2088,9 +2447,9 @@
       "Atividade (Descrição)": "Oficializar a aprovação negocial do Desenho/Proposta de Solução concebido em T5 e formalizar a indicação do Dono do Produto pela Área Demandante antes da passagem para a esteira de desenvolvimento, elevando o rito de validação (hoje informal) a um marco de governança com trava contra retrabalho infinito (GW2).",
       "Entrada (Insumo)": "Desenho de Solução de Alto Nível ou Proposta de Solução detalhada (com fatiamento de MVP e métricas-base de valor/adoção/CX) disponibilizados pela GEMOPS em T5, vinculados ao Processo SEI da demanda.",
       "Saída (Produto)": "• Despacho de Validação da Solução no SEI (aprovando o desenho/MVP ou registrando objetivamente os motivos de recusa para encaminhamento no GW2); e• Indicação formal do Dono do Produto no processo SEI (nome, cargo, unidade e contato), com encaminhamento à autoridade competente do órgão para emissão do ato administrativo de designação (Portaria/Ato formal).",
-      "Tarefas da Atividade": "1. Conduzir agenda objetiva de validação entre a equipe de concepção da GEMOPS e a liderança/usuários-chave da Área Demandante para apresentar o desenho final, o recorte do MVP e os indicadores de sucesso/CX.2. Verificar critérios objetivos de aceite: (a) aderência ao problema público original; (b) alinhamento aos processos de trabalho do órgão (IN Art. 25, V); e (c) concordância com o fatiamento do MVP e as métricas propostas.3. Formalizar a decisão em despacho padrão enxuto no SEI (regra do GW2):• Aprovado: registrar ciência e aprovação da versão final do documento (com link do repositório) no SEI;• Reprovado (1ª vez): listar objetivamente as lacunas/ajustes necessários para retorno pontual à GEMOPS (T5);• Reprovado (2ª vez): encerrar a rodada no G2 e devolver formalmente ao Portão G1 (T1/T2), registrando que há desalinhamento na origem ou no entendimento inicial da demanda — exigindo reformatação do pedido ou arquivamento.4. Indicar formalmente o Dono do Produto no mesmo despacho SEI: nomear representante preferencialmente da unidade de negócio responsável pelo serviço (ou da USTI/UCTI em produtos puramente tecnológicos — IN Art. 23, §§ 1º e 2º), respeitando a segregação de papéis prevista na norma (não se confunde com fiscal de contrato, gerente de projeto ou responsável técnico — Art. 23, § 3º).5. Acionar a autoridade máxima do órgão (ou autoridade delegada — IN Art. 24, I) para formalização do ato administrativo de designação do Dono do Produto, cuja publicação será ratificada como trava no Portão G4.",
+      "Tarefas da Atividade": "1. Conduzir agenda objetiva de validação entre a equipe de concepção da GEMOPS e a liderança/usuários-chave da Área Demandante para apresentar o desenho final, o recorte do MVP e os indicadores de sucesso/CX.2. Verificar critérios objetivos de aceite: (a) aderência ao problema público original; (b) alinhamento aos processos de trabalho do órgão (IN Art. 25, V); e (c) concordância com o fatiamento do MVP e as métricas propostas.3. Formalizar a decisão em despacho padrão enxuto no SEI (regra do GW2):• Aprovado: registrar ciência e aprovação da versão final do documento (com link do repositório) no SEI;• Reprovado para ajustes: listar objetivamente as lacunas/ajustes necessários para revisão pontual pela GEMOPS (T5);• Reprovado por desalinhamento na origem: encerrar a rodada no G2 e devolver formalmente ao Portão G1 (T1/T2) quando persistir desalinhamento na origem ou no entendimento inicial da demanda — exigindo reformatação do pedido ou arquivamento.4. Indicar formalmente o Dono do Produto no mesmo despacho SEI: nomear representante preferencialmente da unidade de negócio responsável pelo serviço (ou da USTI/UCTI em produtos puramente tecnológicos — IN Art. 23, §§ 1º e 2º), respeitando a segregação de papéis prevista na norma (não se confunde com fiscal de contrato, gerente de projeto ou responsável técnico — Art. 23, § 3º).5. Acionar a autoridade máxima do órgão (ou autoridade delegada — IN Art. 24, I) para formalização do ato administrativo de designação do Dono do Produto, cuja publicação será ratificada como trava no Portão G4.",
       "Onde (Sistema/Local)": "Microsoft Teams ou sala presencial (agenda de validação), OneDrive/SharePoint (documento da solução) e SEI (formalização do despacho de aceite e indicação do Dono do Produto).",
-      "Observações": "• Formalização sem burocracia: em vez de criar um novo relatório extenso, utiliza-se um modelo único de Despacho SEI curto (1 página com 3 blocos: versão aprovada do desenho, aceite do MVP/métricas e indicação nominal do Dono do Produto), dando peso jurídico-administrativo sem lentidão.• Trava da 2ª reprovação (GW2): evita ciclos infinitos de retrabalho na concepção; duas reprovações consecutivas indicam problema na origem ou na formulação da demanda, devolvendo o fluxo ao G1.• Por que indicar no G2 (e auditar no G4): a IN SECTI 2026 (Arts. 15, I e 23, V–VI) exige a atuação do Dono do Produto já na priorização do backlog e validação de critérios de aceitação durante o desenvolvimento; o G4 atua apenas como checagem final do ato publicado.• Prazo Estimado / SLA [A validar com o grupo]: até 5 dias úteis após a entrega do desenho em T5 para manifestação formal da Área Demandante no SEI (em caso de 1ª revisão, 3 dias úteis para revalidação).",
+      "Observações": "• Formalização sem burocracia: em vez de criar um novo relatório extenso, utiliza-se um modelo único de Despacho SEI curto (1 página com 3 blocos: versão aprovada do desenho, aceite do MVP/métricas e indicação nominal do Dono do Produto), dando peso jurídico-administrativo sem lentidão.• Trava de retorno à origem (GW2): evita ciclos infinitos de retrabalho na concepção; quando as revisões não convergem ou evidenciam problema na formulação inicial da demanda, o fluxo é devolvido ao G1.• Por que indicar no G2 (e auditar no G4): a IN SECTI 2026 (Arts. 15, I e 23, V–VI) exige a atuação do Dono do Produto já na priorização do backlog e validação de critérios de aceitação durante o desenvolvimento; o G4 atua apenas como checagem final do ato publicado.• Prazo Estimado / SLA [A validar com o grupo]: até 5 dias úteis após a entrega do desenho em T5 para manifestação formal da Área Demandante no SEI (em rodadas de revisão, 3 dias úteis para revalidação).",
       "Stakeholders": "Autoridade Competente do Órgão Demandante (responsável por expedir o ato de designação), Usuários-Chave, TI Setorial (USTI), GEMOPS (Coordenação de Soluções e Governança) e Esteira Executora indicada no G1 (para previsibilidade do handoff).",
       "Responsáveis": "Área Demandante (Titular da Unidade de Negócio responsável pelo serviço/processo), com facilitação da GEMOPS."
     }
@@ -2411,6 +2770,386 @@
   ];
 
   /* =========================================================================
+     1.5 BASE OFICIAL COMPLETA DOS CHECKLISTS POR PORTÃO (G1 a G6 — V3.1)
+     ========================================================================= */
+
+  const GATE_CHECKLISTS = {
+    G1: {
+      id: "G1",
+      pillCount: "6+1",
+      summary: "6 Obrigatórios · 1 Rota de Encerramento",
+      ceps: "Proposto",
+      adm: ["A"],
+      objective: "Garantir que apenas demandas formalizadas, qualificadas, sem duplicidade e priorizadas avancem para descoberta (G2) ou entrega rápida (G3).",
+      items: [
+        {
+          num: 1,
+          text: "**Processo SEI formalizado com Modelo Único de Ofício assinado**, contendo dor/problema, público-alvo, valor público esperado, imposição legal/prazo crítico e ponto focal de negócio (com insumos prévios AS IS / TO DO, se houver).",
+          origins: ["T1"],
+          owner: "Área Demandante",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 2,
+          text: "**Demanda cadastrada na base oficial** (Microsoft Lists / CEPS) vinculada ao nº SEI, com status inicial Proposto.",
+          origins: ["T2"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 3,
+          text: "**Parecer de consulta prévia ao CEPS concluído** (IN Art. 7º), atestando inexistência de solução duplicada ou justificando a necessidade frente ao portfólio existente.",
+          origins: ["T2"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 4,
+          text: "**Ficha de Qualificação (FQ) concluída**, definindo nível de maturidade, enquadramento (Produto-Pai, Iniciativa-Filho ou Via Rápida), indicação prévia da esteira executora (GESIS, GEGD ou GEINOVA) e recomendação técnica.",
+          origins: ["T2"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 5,
+          text: "**Demanda registrada no Backlog Executivo (PPM)** com ordem de grandeza estimada, priorização validada (SSI + Reunião de Staff STI) e GP alocado conforme disponibilidade de fila.",
+          origins: ["T3"],
+          owner: "PMO / STI",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 6,
+          text: "**Decisão de roteamento registrada (GW1):** encaminhamento para Descoberta (G2) ou para Via Rápida (G3 — apenas evoluções simples/maduras vinculadas a Produto-Pai existente).",
+          origins: ["GW1"],
+          owner: "GEMOPS / SSI",
+          rule: "Obrigatório",
+          ruleType: "required"
+        }
+      ],
+      closingRoute: {
+        label: "—",
+        text: "*Se Não Priorizada / Reuso / Redirecionamento:* **Despacho de devolutiva no SEI + e-mail institucional enviados ao solicitante** e status encerrado nas Lists/CEPS (Arquivada / Reuso / Consolidada → FIM1).",
+        origins: ["T4"],
+        owner: "GEMOPS",
+        rule: "Rota de Encerramento",
+        ruleType: "closing"
+      }
+    },
+    G2: {
+      id: "G2",
+      pillCount: "5",
+      summary: "5 Obrigatórios",
+      ceps: "Em descoberta ou análise",
+      adm: ["A", "D"],
+      objective: "Assegurar que nenhuma capacidade de desenvolvimento seja comprometida sem solução validada pelo negócio, métricas de valor pactuadas e Dono do Produto formalmente indicado. *(Demandas em Via Rápida pulam integralmente este portão.)*",
+      items: [
+        {
+          num: 1,
+          text: "**Desenho de Solução de Alto Nível ou Proposta de Solução detalhada concluída** (calibrada ao porte — IN Art. 6º), contendo o fatiamento incremental do MVP.",
+          origins: ["T5"],
+          owner: "GEMOPS (Soluções)",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 2,
+          text: "**Quadro de métricas-base de valor e CX definido**, contemplando no mínimo 1 indicador de adoção/utilização e 1 indicador de resultado/benefício (IN Art. 14, IV e Art. 16, § 1º).",
+          origins: ["T5"],
+          owner: "GEMOPS + Demandante",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 3,
+          text: "**Despacho de Validação da Solução assinado no SEI**, registrando aceite formal do desenho, do MVP e das métricas pela unidade de negócio *(trava GW2: ajustes pontuais retornam à Descoberta em T5; desalinhamentos na origem ou reprovações sem convergência devolvem a demanda ao G1)*.",
+          origins: ["T6", "GW2"],
+          owner: "Área Demandante",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 4,
+          text: "**Indicação nominal formal do Dono do Produto no SEI** (observada a segregação de papéis — IN Art. 23, § 3º) com encaminhamento à autoridade competente do órgão para emissão do ato/Portaria de designação (IN Art. 24, I).",
+          origins: ["T6"],
+          owner: "Área Demandante",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 5,
+          text: "**Produto-Pai (com Identificador Único — IN Art. 9º) ou Iniciativa-Filho (vinculada ao Produto-Pai) cadastrado/atualizado no CEPS / Microsoft Lists**, habilitando a passagem para desenvolvimento.",
+          origins: ["T7"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        }
+      ]
+    },
+    G3: {
+      id: "G3",
+      pillCount: "7",
+      summary: "5 Obrigatórios · 2 Condicionais",
+      ceps: "Em desenvolvimento",
+      adm: ["D", "M"],
+      objective: "Garantir transição sem retrabalho para a esteira executora, construção autônoma com qualidade e conformidade (IN Art. 15) e aceite negocial comprovando valor e funcionamento da telemetria/CX em homologação.",
+      items: [
+        {
+          num: 1,
+          text: "**Pacote de Handoff entregue e recepcionado pela esteira designada** (Desenho aprovado ou FQ Via Rápida, Despacho SEI/Dono do Produto e diretrizes de telemetria/CX), com registro de aceite e status atualizado para \"Em desenvolvimento\".",
+          origins: ["T8", "GW3"],
+          owner: "GEMOPS + Esteira",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 2,
+          text: "**Planejamento técnico e backlog estruturados com o Dono do Produto**, incorporando requisitos de telemetria/CX, segurança, LGPD e acessibilidade (IN Art. 15): TAP/Escopo no JIRA (T9a), Backlog/Gestão GEGD (T10) ou TAP/GOMAP, Arquitetura e Sprints (T11a–b).",
+          origins: ["T9a", "T10", "T11a", "T11b"],
+          owner: "Esteira Executora",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 3,
+          text: "**Solução construída, versionada em repositório institucional (IN Art. 15, § 2º), testada com evidência de qualidade e disponibilizada em ambiente de homologação** (T9b–c GO Qualidade, T10 Conformidade ISO 9001 ou T11c Versão consolidada/HUs).",
+          origins: ["T9b", "T9c", "T10", "T11c"],
+          owner: "Esteira Executora",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 4,
+          text: "**Eventuais desvios relevantes de escopo, valor público ou telemetria/CX formalmente alinhados** com a GEMOPS e Dono do Produto *(ativo em projetos estratégicos; sob demanda da esteira nos demais)*.",
+          origins: ["EV1"],
+          owner: "GEMOPS + Esteira",
+          rule: "Condicional",
+          ruleType: "conditional"
+        },
+        {
+          num: 5,
+          text: "**Marca nominal, identidade visual e posicionamento validados**, iniciados em paralelo no repasse (T8) e prontos para aplicação na interface (conforme front-end da esteira) e na comunicação de lançamento.",
+          origins: ["T12b"],
+          owner: "A definir (acionado no repasse T8)",
+          rule: "Condicional (Porte M/G)",
+          ruleType: "conditional"
+        },
+        {
+          num: 6,
+          text: "**Termo de Aceite Negocial (UAT) assinado pelo Dono do Produto** e anexado ao SEI/repositório, sem pendências impeditivas (IN Art. 23, VI).",
+          origins: ["T12"],
+          owner: "Dono do Produto + Esteira",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 7,
+          text: "**Validação de aderência ao valor original e funcionamento da telemetria/CX em homologação** *(presencial pela GEMOPS em produtos novos/estratégicos; conferência documental em Via Rápida)*.",
+          origins: ["T12"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        }
+      ]
+    },
+    G4: {
+      id: "G4",
+      pillCount: "7",
+      summary: "7 Obrigatórios · 2 Travas Go-Live",
+      ceps: "Em implantação → Em operação",
+      adm: ["D", "M"],
+      objective: "Impedir a subida em produção de sistemas \"órfãos\" ou sem suporte (trava Go/No-Go em T13/GW4) e só inaugurar a fase de operação (G5) após deploy estável, lançamento comunicado e catálogo atualizado (T14/T15).",
+      items: [
+        {
+          num: 1,
+          text: "**Titularidade institucional ratificada (trava crítica):** Portaria/ato administrativo formal de designação do Dono do Produto publicado no SEI (para Produto-Pai) ou confirmação de titularidade ativa (para Iniciativa-Filho) (IN Arts. 5º, II e 24, I).",
+          origins: ["T13"],
+          owner: "GEMOPS (audita) + Demandante",
+          rule: "Obrigatório (Trava Go-Live)",
+          ruleType: "gatekeeper"
+        },
+        {
+          num: 2,
+          text: "**Checklist de Prontidão auditado e aprovado (GW4 = Apto):** Termo de Aceite (T12) verificado, base normativa/LGPD vigente, canais de suporte N1/N2 configurados (BMC/SAG), plano de implantação/manual/capacitação pactuados, telemetria/CX pronta, porte do lançamento (P, M ou G) definido e status alterado para \"Em implantação\".",
+          origins: ["T13", "GW4"],
+          owner: "GEMOPS + Esteira + Demandante",
+          rule: "Obrigatório (Trava Go-Live)",
+          ruleType: "gatekeeper"
+        },
+        {
+          num: 3,
+          text: "**Solução publicada e operando estavelmente em ambiente de produção**, com acessos/perfis validados e confirmação formal de deploy pela esteira.",
+          origins: ["T14a", "T14b", "T14c"],
+          owner: "Esteira Executora",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 4,
+          text: "**Transição operacional e encerramento da entrega formalizados:** manual disponibilizado, capacitação de multiplicadores registrada, material transferido ao suporte e Termo de Entrega/Encerramento (TEP/Release) ou confirmação BMC concluídos (conforme esteira).",
+          origins: ["T14a", "T14b", "T14c"],
+          owner: "Esteira + Demandante",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 5,
+          text: "**Ritual de Lançamento Institucional executado conforme porte pactuado:** Porte P (Release Notes), Porte M (Webinar/Teams) ou Porte G (Evento oficial com Alta Gestão e ASCOM — padrão Sislog 3.0).",
+          origins: ["T15"],
+          owner: "GEMOPS + Dono do Produto",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 6,
+          text: "**Registro atualizado no CEPS / Microsoft Lists para status \"Em operação\"** (data de Go-Live, URL, referência da Portaria, esteira sustentadora, canal de suporte e indicadores cadastrados — IN Art. 13, IV).",
+          origins: ["T15"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 7,
+          text: "**Produto-Pai ativado no painel de monitoramento (G5)** com marco de 180 dias pós-Go-Live agendado (IN Art. 17) — ou encerramento do ciclo individual e vinculação ao Produto-Pai, caso se trate de Iniciativa-Filho.",
+          origins: ["T15"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        }
+      ]
+    },
+    G5: {
+      id: "G5",
+      pillCount: "6",
+      summary: "5 Obrigatórios · 1 Condicional",
+      ceps: "Em operação",
+      adm: ["M", "A", "D"],
+      admFlow: true,
+      objective: "Por ser uma fase contínua e cíclica, o checklist de G5 define as evidências mínimas para manter o produto saudável em operação e fundamentar de forma objetiva a decisão periódica do GW5 (Manter, Evoluir ou Avançar para G6).",
+      items: [
+        {
+          num: 1,
+          text: "**Operação negocial e canal oficial de incidentes ativos:** apoio funcional de 1º nível em execução, chamados reportados exclusivamente via SIGA/SAG ou BMC, feedbacks de CX consolidados e alterações cadastrais comunicadas em até 30 dias (IN Art. 11, § 1º).",
+          origins: ["T16"],
+          owner: "Dono do Produto",
+          rule: "Obrigatório (Contínuo)",
+          ruleType: "periodic"
+        },
+        {
+          num: 2,
+          text: "**Sustentação técnica rastreada nos canais oficiais**, com incidentes/correções registrados para alimentar o BI, documentação atualizada quando aplicável e demandas evolutivas barradas/redirecionadas ao G1.",
+          origins: ["T17a", "T17b", "T17c"],
+          owner: "Esteira Sustentadora",
+          rule: "Obrigatório (Contínuo)",
+          ruleType: "periodic"
+        },
+        {
+          num: 3,
+          text: "**Série histórica dos 5 indicadores padrão + métricas customizadas atualizada no Painel/BI** (Adoção/Uso, Satisfação/CX, Incidentes, Custo e Disponibilidade — ou justificativa de lacuna com prazo de adequação, IN Art. 16, § 2º) e alertas críticos por exceção registrados.",
+          origins: ["T18"],
+          owner: "GEMOPS",
+          rule: "Obrigatório (Periódico)",
+          ruleType: "periodic"
+        },
+        {
+          num: 4,
+          text: "**Avaliação de 180 dias pós-Go-Live concluída** para novas entregas/funcionalidades relevantes (IN Art. 17), com decisão motivada entre as 6 medidas normativas caso haja subutilização ou baixo resultado.",
+          origins: ["T19"],
+          owner: "Dono do Produto + GEMOPS",
+          rule: "Condicional (180d pós-entrega)",
+          ruleType: "conditional"
+        },
+        {
+          num: 5,
+          text: "**Revisão Anual de Portfólio concluída (IN Art. 29):** metadados validados no CEPS/Lists, verificação dos 8 pontos críticos de saúde do portfólio e autoavaliação anual consolidada de maturidade ISO/IEC 38503 (Níveis 0–5).",
+          origins: ["T19"],
+          owner: "GEMOPS + USTI + Dono",
+          rule: "Obrigatório (Anual)",
+          ruleType: "periodic"
+        },
+        {
+          num: 6,
+          text: "**Deliberação motivada registrada no GW5:** Manter (segue em T18), Evoluir (abre nova iniciativa em G1/G2 conforme critérios do Art. 18) ou Descontinuar (habilita entrada no G6).",
+          origins: ["GW5"],
+          owner: "Dono do Produto + GEMOPS",
+          rule: "Obrigatório (Decisão de Saída)",
+          ruleType: "periodic"
+        }
+      ]
+    },
+    G6: {
+      id: "G6",
+      pillCount: "7",
+      summary: "7 Obrigatórios",
+      ceps: "Em descontinuação → Descontinuado",
+      adm: ["A", "D", "M"],
+      objective: "Assegurar que nenhum sistema seja desligado de forma unilateral ou sem garantia de continuidade, guarda legal de dados e baixa rastreável no catálogo estadual (FIM2).",
+      items: [
+        {
+          num: 1,
+          text: "**Processo SEI de Descontinuação instaurado com Proposta Padrão**, contendo identificador único no CEPS (IN Art. 9º, § 1º, I), justificativa baseada em evidências de G5, classificação de criticidade e indicação de solução substituta ou estratégia de continuidade do serviço.",
+          origins: ["T20"],
+          owner: "Dono do Produto",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 2,
+          text: "**Despacho de Aprovação Formal da Autoridade Competente assinado no SEI** (obrigatório para produtos críticos/corporativos — IN Art. 20; com ciência STI/CETIC se multiórgão) e status atualizado para \"Em descontinuação\" no CEPS/Lists.",
+          origins: ["T20"],
+          owner: "Autoridade Competente + GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 3,
+          text: "**Plano Único de Descontinuação e Transição validado no SEI** (proporcional ao porte: checklist de 1 página para simples ou plano completo para críticos), cobrindo os 11 incisos do Art. 19 da IN (cronograma, comunicação, migração/guarda legal/LGPD, integrações, contratos, código-fonte e descomissionamento) e acionamento formal da esteira.",
+          origins: ["T21"],
+          owner: "GEMOPS + Dono + Esteira",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 4,
+          text: "**Plano de comunicação aos usuários executado** (avisos prévios, FAQs, redirecionamentos) e processos/documentações internos atualizados pela Área Demandante.",
+          origins: ["T22a", "T22b", "T22c"],
+          owner: "Esteira + Dono do Produto",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 5,
+          text: "**Desligamento técnico e preservação legal concluídos:** dados migrados, preservados ou eliminados conforme prazos legais/LGPD; integrações/APIs desativadas; código-fonte e documentação arquivados em repositório institucional; acessos revogados e infraestrutura descomissionada.",
+          origins: ["T22a", "T22b", "T22c"],
+          owner: "Esteira Executora",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 6,
+          text: "**Evidência formal de validação da descontinuidade pelo Dono do Produto anexada ao SEI** (Ata de Reunião na GESIS, chamado BMC encerrado na GEGD ou encerramento JIRA/GOMAP na GEINOVA).",
+          origins: ["T22a", "T22b", "T22c"],
+          owner: "Dono do Produto + Esteira",
+          rule: "Obrigatório",
+          ruleType: "required"
+        },
+        {
+          num: 7,
+          text: "**Baixa definitiva registrada no CEPS / Microsoft Lists para status \"Descontinuado\"** após conferência de todas as medidas do plano (IN Art. 19, parágrafo único), encerrando o ciclo (FIM2).",
+          origins: ["T23"],
+          owner: "GEMOPS",
+          rule: "Obrigatório",
+          ruleType: "required"
+        }
+      ]
+    }
+  };
+
+  /* =========================================================================
      2. METADADOS DO DIAGRAMA — PORTÕES, RAIAS, NÓS E CONECTORES (V3.0)
      ========================================================================= */
 
@@ -2459,8 +3198,8 @@
     { id: "T11a", type: "subprocess", gate: "G3", lane: "L6", x: 2166, y: 1131, w: 172, h: 86, label: "Iniciar Projeto", adm: ["D"] },
     { id: "T11b", type: "subprocess", gate: "G3", lane: "L6", x: 2374, y: 1131, w: 172, h: 86, label: "Planejar Produto", adm: ["D"] },
     { id: "T11c", type: "subprocess", gate: "G3", lane: "L6", x: 2582, y: 1131, w: 172, h: 86, label: "Desenvolver Produto", adm: ["D", "M"] },
-    { id: "EV1", type: "event", gate: "G3", lane: "L3", cx: 2420, cy: 626, r: 24, label: "Acompanhamento de Escopo e Valor", adm: ["M", "A"] },
-    { id: "T12b", type: "task", optional: true, gate: "G3", lane: "L3", x: 2816, y: 614, w: 212, h: 112, coActor: "GEMOPS + Raia 1", label: "Definir Marca Nominal, Identidade Visual e Posicionamento", sublabel: "Opcional · Porte M/G", adm: ["D"] },
+    { id: "EV1", type: "event", gate: "G3", lane: "L3", cx: 2420, cy: 716, r: 24, label: "Acompanhamento de Escopo e Valor", adm: ["M", "A"] },
+    { id: "T12b", type: "task", optional: true, gate: "G3", lane: "L3", x: 1796, y: 504, w: 860, h: 76, coActor: "Responsável a definir", label: "Definir Marca Nominal, Identidade Visual e Posicionamento", sublabel: "Paralela ao desenvolvimento · Opcional (Porte M/G)", adm: ["D"] },
     { id: "T12", type: "task", gate: "G3", lane: "L1", x: 2746, y: 232, w: 248, h: 92, label: "Realizar Homologação Negocial (Teste de Aceite do Usuário) e emitir aceite", adm: ["M"] },
 
     // ===== G4 =====
@@ -2520,12 +3259,12 @@
     {
       id: "E11a", from: "GW2", to: "T5", gates: ["G2"], kind: "loop",
       pts: [[1588, 248], [1588, 210], [1218, 210], [1218, 618]],
-      label: { text: "↺ Não (1ª revisão → Revisar Descoberta)", x: 1403, y: 210, tone: "purple" }
+      label: { text: "↺ Ajustes no Desenho (Revisar Descoberta)", x: 1403, y: 210, tone: "purple" }
     },
     {
       id: "E11b", from: "GW2", to: "T1", gates: ["G2", "G1"], kind: "loop-red",
       pts: [[1618, 278], [1648, 278], [1648, 176], [568, 176], [568, 232]],
-      label: { text: "↺ Não (2ª reprovação → Retornar ao G1 / T1–T2)", x: 890, y: 176, tone: "red" }
+      label: { text: "↺ Desalinhamento na Origem (Retornar ao G1 / T1–T2)", x: 890, y: 176, tone: "red" }
     },
     {
       id: "E12", from: "GW2", to: "T7", gates: ["G2"], kind: "approve",
@@ -2557,18 +3296,26 @@
     { id: "E17g", from: "T11b", to: "T11c", gates: ["G3"], pts: [[2546, 1174], [2582, 1174]] },
     {
       id: "E18", from: "EV1", to: "T9b", gates: ["G3"], kind: "exception",
-      pts: [[2420, 650], [2420, 843]],
-      label: { text: "Acompanhamento de Escopo e Valor", x: 2420, y: 756, tone: "amber" }
+      pts: [[2420, 740], [2420, 843]],
+      label: { text: "Acompanhamento de Escopo e Valor", x: 2420, y: 788, tone: "amber" }
+    },
+    { id: "E12b_in", from: "T8", to: "T12b", gates: ["G3"], kind: "optional", pts: [[1898, 620], [1898, 580]] },
+    {
+      id: "E12b_sync1", from: "T12b", to: "T9a", gates: ["G3"], kind: "optional",
+      pts: [[2422, 580], [2422, 601], [2212, 601], [2212, 843]],
+      label: { text: "Interação variável (início do front-end · Porte M/G)", x: 2422, y: 601, tone: "green" }
+    },
+    {
+      id: "E12b_sync2", from: "T12b", to: "T10", gates: ["G3"], kind: "optional",
+      pts: [[2422, 601], [2632, 601], [2632, 708], [2564, 708], [2564, 987]]
+    },
+    {
+      id: "E12b_sync3", from: "T12b", to: "T11c", gates: ["G3"], kind: "optional",
+      pts: [[2564, 958], [2654, 958], [2654, 1131]]
     },
     { id: "E19a", from: "T9c", to: "T12", gates: ["G3"], pts: [[2754, 886], [2784, 886], [2784, 324]] },
     { id: "E19b", from: "T10", to: "T12", gates: ["G3"], pts: [[2630, 1030], [2784, 1030], [2784, 324]], noArrow: true },
     { id: "E19c", from: "T11c", to: "T12", gates: ["G3"], pts: [[2754, 1174], [2784, 1174], [2784, 324]], noArrow: true },
-    { id: "E19d", from: "T9c", to: "T12b", gates: ["G3"], kind: "optional", pts: [[2784, 670], [2816, 670]] },
-    {
-      id: "E19e", from: "T12b", to: "T12", gates: ["G3"], kind: "optional",
-      pts: [[2922, 614], [2922, 324]],
-      label: { text: "Paralela · Porte M/G", x: 2922, y: 430, tone: "green" }
-    },
 
     // G3 -> G4
     { id: "E20", from: "T12", to: "T13", gates: ["G3", "G4"], pts: [[2994, 278], [3211, 278], [3211, 616]] },
@@ -2933,6 +3680,42 @@
       bt.textContent = st.label;
       bx -= 7;
     }
+
+    // Bottom-right Checklist Pill Button (opens Gate Checklist Drawer without triggering gate filter)
+    const chkData = GATE_CHECKLISTS[g.id];
+    if (chkData) {
+      const chkText = `Checklist (${chkData.pillCount})`;
+      const chkW = Math.max(118, chkText.length * 7.1 + 36);
+      const chkX = g.x + g.w - 18 - chkW;
+      const chkY = 65;
+      const chkG = el("g", {
+        class: "svg-gate-checklist-btn",
+        "data-gate-checklist": g.id,
+        role: "button",
+        "aria-label": `Abrir Checklist do Portão ${g.code}`
+      }, hdrG);
+      el("title", {}, chkG).textContent = `Abrir Checklist do Portão ${g.code} — ${g.name}`;
+      el("rect", {
+        class: "svg-chk-pill-bg",
+        x: chkX, y: chkY, width: chkW, height: 26, rx: 13,
+        style: `stroke:${gBorder}`, "stroke-width": 1.3
+      }, chkG);
+      // Crisp vector checkbox-check icon (☑)
+      el("rect", {
+        x: chkX + 11, y: chkY + 6.5, width: 13, height: 13, rx: 3,
+        fill: "none", style: `stroke:${gAccent}`, "stroke-width": 1.5
+      }, chkG);
+      el("path", {
+        d: `M ${chkX + 14.2} ${chkY + 13.1} L ${chkX + 16.5} ${chkY + 15.4} L ${chkX + 20.8} ${chkY + 10.6}`,
+        fill: "none", style: `stroke:${gAccent}`, "stroke-width": 1.7,
+        "stroke-linecap": "round", "stroke-linejoin": "round"
+      }, chkG);
+      const tChk = el("text", {
+        x: chkX + 30, y: chkY + 17,
+        "font-size": 11.4, "font-weight": 700, style: `fill:${gAccent}`
+      }, chkG);
+      tChk.textContent = chkText;
+    }
   }
 
   // Horizontal lane divider lines
@@ -3143,25 +3926,25 @@
       }, ng);
       el("rect", {
         class: "svg-ev-box",
-        x: n.cx - 186, y: n.cy - 92, width: 372, height: 58, rx: 9,
+        x: n.cx - 186, y: n.cy - 94, width: 372, height: 58, rx: 9,
         "stroke-width": 1.4, "stroke-dasharray": "4 3",
         filter: "url(#card-shadow)"
       }, ng);
       const t1 = el("text", {
         class: "svg-ev-title",
-        x: n.cx, y: n.cy - 73, "text-anchor": "middle",
+        x: n.cx, y: n.cy - 75, "text-anchor": "middle",
         "font-size": 10, "font-weight": 800, "letter-spacing": "0.04em"
       }, ng);
       t1.textContent = "EV1 · ACOMPANHAMENTO DE ESCOPO E VALOR";
       const t2 = el("text", {
         class: "svg-ev-text",
-        x: n.cx, y: n.cy - 56, "text-anchor": "middle",
+        x: n.cx, y: n.cy - 58, "text-anchor": "middle",
         "font-size": 10.6, "font-weight": 600
       }, ng);
       t2.textContent = "Ativo em projetos estratégicos";
       const t3 = el("text", {
         class: "svg-ev-sub",
-        x: n.cx, y: n.cy - 42, "text-anchor": "middle",
+        x: n.cx, y: n.cy - 44, "text-anchor": "middle",
         "font-size": 10.4, "font-weight": 500
       }, ng);
       t3.textContent = "Sob demanda da esteira nos demais";
@@ -3484,6 +4267,8 @@
 
   const drawer = document.getElementById("detail-drawer");
   const drawerBackdrop = document.getElementById("drawer-backdrop");
+  const drawerBackBar = document.getElementById("drawer-back-bar");
+  const btnDrawerBack = document.getElementById("btn-drawer-back");
   const drawerBadges = document.getElementById("drawer-badges");
   const drawerTitle = document.getElementById("drawer-title");
   const drawerBody = document.getElementById("drawer-body");
@@ -3491,10 +4276,15 @@
   const drawerProgressBar = document.getElementById("drawer-progress-bar");
   const btnDrawerCopy = document.getElementById("btn-drawer-copy");
   const btnDrawerCopyLabel = document.getElementById("btn-drawer-copy-label");
+  const btnGateChecklist = document.getElementById("btn-gate-checklist");
+  const btnGateChecklistLabel = document.getElementById("btn-gate-checklist-label");
   const gateButtons = Array.from(document.querySelectorAll(".gate-btn"));
 
   let activeGate = "ALL";
+  let drawerMode = null; // null | "node" | "checklist"
   let selectedId = null;
+  let activeChecklistGate = null;
+  let returnChecklistGate = null;
   let copyResetTimer = null;
 
   function escapeHtml(str) {
@@ -3527,10 +4317,34 @@
     });
   }
 
+  function updateToolbarChecklistButton(gateId) {
+    if (!gateId || gateId === "ALL" || !GATE_CHECKLISTS[gateId]) {
+      btnGateChecklist.classList.remove("visible");
+      btnGateChecklist.removeAttribute("data-gate");
+      return;
+    }
+    const g = GATE_MAP[gateId];
+    const chk = GATE_CHECKLISTS[gateId];
+    btnGateChecklist.dataset.gate = gateId;
+    btnGateChecklist.style.setProperty("--chk-gate-bg", `var(--gate-${g.key}-hdr)`);
+    btnGateChecklist.style.setProperty("--chk-gate-fg", `var(--gate-${g.key}-accent)`);
+    btnGateChecklist.style.setProperty("--chk-gate-bd", `var(--gate-${g.key}-border)`);
+    btnGateChecklistLabel.textContent = `Checklist ${g.code} (${chk.pillCount})`;
+    btnGateChecklist.title = `Abrir Checklist do Portão ${g.code} — ${g.name}`;
+    btnGateChecklist.classList.add("visible");
+  }
+
+  btnGateChecklist.addEventListener("click", () => {
+    if (activeGate && activeGate !== "ALL" && GATE_CHECKLISTS[activeGate]) {
+      openGateChecklist(activeGate);
+    }
+  });
+
   // Req 7: Gate buttons AND SVG gate headers filter & zoom 100% width WITHOUT opening drawer!
   function setGateFilter(gateId, zoomToGate = true) {
     activeGate = gateId;
     gateButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.gate === gateId));
+    updateToolbarChecklistButton(gateId);
     applyGateVisuals(gateId);
     closeDrawer();
 
@@ -3549,12 +4363,136 @@
     btn.addEventListener("click", () => setGateFilter(btn.dataset.gate, true));
   });
 
-  function renderAdmChips(admArr) {
-    return (admArr || []).map(code => {
+  function renderAdmChips(admArr, flow = false) {
+    return (admArr || []).map((code, idx) => {
       const cls = code === "A" ? "chip-a" : (code === "D" ? "chip-d" : "chip-m");
       const txt = code === "A" ? "[A] Avaliar" : (code === "D" ? "[D] Direcionar" : "[M] Monitorar");
-      return `<span class="chip ${cls}">${txt}</span>`;
+      const sep = (flow && idx === 0 && admArr.length > 1)
+        ? `<span style="font-size:11px;font-weight:800;color:var(--adm-m-fg);padding:0 1px;" aria-hidden="true">→</span>`
+        : "";
+      return `<span class="chip ${cls}">${txt}</span>${sep}`;
     }).join("");
+  }
+
+  function formatInlineMarkdown(text) {
+    let safe = escapeHtml(text);
+    safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    return safe;
+  }
+
+  function stripInlineMarkdown(text) {
+    return String(text ?? "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1");
+  }
+
+  function renderOriginChips(origins) {
+    return (origins || []).map(code => {
+      const node = NODE_MAP[code];
+      if (node) {
+        return `<button type="button" class="chk-origin-btn" data-open-node="${escapeHtml(code)}" title="Abrir ficha de ${escapeHtml(code)}: ${escapeHtml(node.label)}">${escapeHtml(code)} <span aria-hidden="true">↗</span></button>`;
+      }
+      return `<span class="chk-owner-chip">${escapeHtml(code)}</span>`;
+    }).join("");
+  }
+
+  function renderChecklistItemCard(item, badgeText) {
+    const ruleCls = `rule-${item.ruleType || "required"}`;
+    return `
+      <article class="chk-item">
+        <div class="chk-item-main">
+          <span class="chk-num-badge">${escapeHtml(badgeText)}</span>
+          <div class="chk-item-text">${formatInlineMarkdown(item.text)}</div>
+        </div>
+        <div class="chk-meta">
+          <div class="chk-meta-group">
+            <span class="chk-meta-label">Origem</span>
+            ${renderOriginChips(item.origins)}
+          </div>
+          <div class="chk-meta-group">
+            <span class="chk-meta-label">Responsável</span>
+            <span class="chk-owner-chip">${escapeHtml(item.owner)}</span>
+          </div>
+          <span class="chk-rule-badge ${ruleCls}">${escapeHtml(item.rule)}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderGateChecklistBody(chk) {
+    const itemsHtml = chk.items.map(it => renderChecklistItemCard(it, String(it.num))).join("");
+    let closingHtml = "";
+    if (chk.closingRoute) {
+      const cr = chk.closingRoute;
+      closingHtml = `
+        <section class="chk-closing-card" aria-label="Rota de Encerramento">
+          <div class="chk-closing-header">
+            <span class="chk-closing-title">Rota de Encerramento</span>
+            <span class="chk-rule-badge rule-closing">${escapeHtml(cr.rule)}</span>
+          </div>
+          <div class="chk-item-main">
+            <span class="chk-num-badge">${escapeHtml(cr.label)}</span>
+            <div class="chk-item-text">${formatInlineMarkdown(cr.text)}</div>
+          </div>
+          <div class="chk-meta">
+            <div class="chk-meta-group">
+              <span class="chk-meta-label">Origem</span>
+              ${renderOriginChips(cr.origins)}
+            </div>
+            <div class="chk-meta-group">
+              <span class="chk-meta-label">Responsável</span>
+              <span class="chk-owner-chip">${escapeHtml(cr.owner)}</span>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    return `
+      <div class="drawer-body-inner">
+        <section class="chk-objective-card">
+          <div class="chk-objective-top">
+            <span class="chk-objective-kicker">Objetivo do Portão</span>
+            <span class="chk-summary-pill">${escapeHtml(chk.summary)}</span>
+          </div>
+          <p class="chk-objective-text">${formatInlineMarkdown(chk.objective)}</p>
+        </section>
+        <div class="chk-list">${itemsHtml}</div>
+        ${closingHtml}
+      </div>
+    `;
+  }
+
+  function buildChecklistPlainText(gateId) {
+    const gateInfo = GATE_MAP[gateId];
+    const chk = GATE_CHECKLISTS[gateId];
+    if (!gateInfo || !chk) return "";
+    const admLabels = (chk.adm || []).map(c => c === "A" ? "[A] Avaliar" : (c === "D" ? "[D] Direcionar" : "[M] Monitorar"));
+    const admStr = chk.admFlow && admLabels.length > 1
+      ? `${admLabels[0]} → ${admLabels.slice(1).join(" · ")}`
+      : admLabels.join(" · ");
+
+    const lines = [
+      `Checklist do Portão — ${gateInfo.code}: ${gateInfo.name}`,
+      `Status CEPS: ${chk.ceps}`,
+      `Governança ADM: ${admStr}`,
+      `Resumo: ${chk.summary}`,
+      "",
+      `Objetivo: ${stripInlineMarkdown(chk.objective)}`,
+      "",
+      "Itens do Checklist:"
+    ];
+    for (const it of chk.items) {
+      lines.push(`${it.num}. ${stripInlineMarkdown(it.text)}`);
+      lines.push(`   Origem: ${it.origins.join(", ")} | Responsável: ${it.owner} | Regra: ${it.rule}`);
+    }
+    if (chk.closingRoute) {
+      const cr = chk.closingRoute;
+      lines.push("");
+      lines.push(`Rota de Encerramento (${cr.label}):`);
+      lines.push(`- ${stripInlineMarkdown(cr.text)}`);
+      lines.push(`  Origem: ${cr.origins.join(", ")} | Responsável: ${cr.owner} | Regra: ${cr.rule}`);
+    }
+    return lines.join("\n").trim();
   }
 
   /* ----- Rich Verbatim SIPOC Text Formatter (Req 9.5) ----- */
@@ -3797,13 +4735,18 @@
     btnDrawerCopyLabel.textContent = "Copiar";
   }
 
-  async function copyCurrentSipoc() {
-    if (!selectedId) return;
-    const item = NODE_MAP[selectedId];
-    const entry = SIPOC_DATA[selectedId];
-    if (!item || !entry) return;
-    const gateInfo = GATE_MAP[item.gate];
-    const text = buildSipocPlainText(item, gateInfo, entry);
+  async function copyCurrentDrawer() {
+    let text = "";
+    if (drawerMode === "checklist" && activeChecklistGate) {
+      text = buildChecklistPlainText(activeChecklistGate);
+    } else if (drawerMode === "node" && selectedId) {
+      const item = NODE_MAP[selectedId];
+      const entry = SIPOC_DATA[selectedId];
+      if (!item || !entry) return;
+      const gateInfo = GATE_MAP[item.gate];
+      text = buildSipocPlainText(item, gateInfo, entry);
+    }
+    if (!text) return;
 
     let copied = false;
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3832,15 +4775,76 @@
     }
   }
 
-  btnDrawerCopy.addEventListener("click", copyCurrentSipoc);
+  btnDrawerCopy.addEventListener("click", copyCurrentDrawer);
 
-  function openNodeDetails(id) {
+  btnDrawerBack.addEventListener("click", () => {
+    if (returnChecklistGate && GATE_CHECKLISTS[returnChecklistGate]) {
+      openGateChecklist(returnChecklistGate);
+    }
+  });
+
+  drawerBody.addEventListener("click", (e) => {
+    const originBtn = e.target.closest("[data-open-node]");
+    if (!originBtn) return;
+    const nodeId = originBtn.getAttribute("data-open-node");
+    if (nodeId && NODE_MAP[nodeId]) {
+      openNodeDetails(nodeId, { fromChecklistGate: activeChecklistGate });
+    }
+  });
+
+  function openGateChecklist(gateId) {
+    const gateInfo = GATE_MAP[gateId];
+    const chk = GATE_CHECKLISTS[gateId];
+    if (!gateInfo || !chk) return;
+
+    drawerMode = "checklist";
+    activeChecklistGate = gateId;
+    selectedId = null;
+    returnChecklistGate = null;
+    clearSelectionHighlight();
+    resetCopyButton();
+
+    drawerBackBar.classList.remove("visible");
+    drawer.style.setProperty("--drawer-accent", `var(--gate-${gateInfo.key}-border)`);
+
+    drawerBadges.innerHTML = `
+      <span class="chip chip-gate-${gateInfo.id}">${gateInfo.code}</span>
+      <span class="chip chip-ceps">Status CEPS: ${escapeHtml(chk.ceps)}</span>
+      ${renderAdmChips(chk.adm, Boolean(chk.admFlow))}
+    `;
+
+    drawerTitle.textContent = `Checklist do Portão — ${gateInfo.code}: ${gateInfo.name}`;
+    btnDrawerCopy.title = "Copiar checklist completo";
+    btnDrawerCopy.setAttribute("aria-label", "Copiar checklist completo");
+    btnDrawerCopy.style.display = "inline-flex";
+    drawerBody.innerHTML = renderGateChecklistBody(chk);
+    drawerBody.scrollTop = 0;
+
+    drawerBackdrop.classList.remove("hidden");
+    drawerBackdrop.setAttribute("aria-hidden", "false");
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+
+    requestAnimationFrame(updateReadingProgress);
+  }
+
+  function openNodeDetails(id, opts = {}) {
     const item = NODE_MAP[id];
     if (!item) return;
 
+    drawerMode = "node";
     selectedId = id;
+    activeChecklistGate = null;
+    returnChecklistGate = opts.fromChecklistGate || null;
     clearSelectionHighlight();
     resetCopyButton();
+
+    if (returnChecklistGate && GATE_CHECKLISTS[returnChecklistGate]) {
+      btnDrawerBack.textContent = `← Voltar ao Checklist ${returnChecklistGate}`;
+      drawerBackBar.classList.add("visible");
+    } else {
+      drawerBackBar.classList.remove("visible");
+    }
 
     const svgTarget = svg.querySelector(`[data-select="${id}"]`);
     if (svgTarget) svgTarget.classList.add("selected");
@@ -3863,6 +4867,8 @@
 
     // Strictly SIPOC card OR Under Construction state
     const sipocEntry = SIPOC_DATA[item.id];
+    btnDrawerCopy.title = "Copiar ficha SIPOC completa";
+    btnDrawerCopy.setAttribute("aria-label", "Copiar ficha SIPOC");
     btnDrawerCopy.style.display = sipocEntry ? "inline-flex" : "none";
     drawerBody.innerHTML = sipocEntry ? renderOfficialSipoc(sipocEntry) : renderUnderConstruction();
     drawerBody.scrollTop = 0;
@@ -3880,10 +4886,14 @@
     drawer.setAttribute("aria-hidden", "true");
     drawerBackdrop.classList.add("hidden");
     drawerBackdrop.setAttribute("aria-hidden", "true");
+    drawerBackBar.classList.remove("visible");
     drawerProgressTrack.classList.remove("visible");
     drawerProgressBar.style.width = "0%";
     resetCopyButton();
+    drawerMode = null;
     selectedId = null;
+    activeChecklistGate = null;
+    returnChecklistGate = null;
     clearSelectionHighlight();
   }
 
@@ -3893,6 +4903,12 @@
   // Click delegation on SVG canvas
   svg.addEventListener("click", (e) => {
     if (dragMoved) return;
+    const gateChecklistBtn = e.target.closest("[data-gate-checklist]");
+    if (gateChecklistBtn) {
+      const gateId = gateChecklistBtn.getAttribute("data-gate-checklist");
+      openGateChecklist(gateId);
+      return;
+    }
     const gateHeader = e.target.closest("[data-gate-filter]");
     if (gateHeader) {
       const gateId = gateHeader.getAttribute("data-gate-filter");
@@ -3985,8 +5001,8 @@
   });
 
   window.addEventListener("resize", () => {
-    if (activeGate === "ALL" && !selectedId) fitAll(false);
-    if (selectedId) updateReadingProgress();
+    if (activeGate === "ALL" && !drawerMode) fitAll(false);
+    if (drawerMode) updateReadingProgress();
   });
 
   fitAll(false);
